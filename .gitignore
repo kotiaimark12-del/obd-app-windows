@@ -1,0 +1,8 @@
+bin/
+obj/
+publish-x64/
+publish-x86/
+.vs/
+.DS_Store
+*.user
+*.suo

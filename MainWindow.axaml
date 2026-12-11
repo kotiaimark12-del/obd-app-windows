@@ -1,0 +1,211 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:ObdScanner.Controls"
+        x:Class="ObdScanner.MainWindow"
+        Title="OBD Scanner" Width="1100" Height="740" MinWidth="900" MinHeight="620"
+        Background="{DynamicResource AppBg}">
+  <Grid ColumnDefinitions="220,*">
+    <!-- Sidebar -->
+    <Border Background="{DynamicResource SideBg}" BorderBrush="{DynamicResource CardBorder}" BorderThickness="0,0,1,0" Padding="14">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="6,0,0,4">
+          <Ellipse Name="SideDot" Width="10" Height="10" Fill="#E5484D" VerticalAlignment="Center" />
+          <TextBlock Name="SideStatus" Text="Not connected" FontSize="12" Opacity="0.8" TextWrapping="Wrap" MaxWidth="160" />
+        </StackPanel>
+        <StackPanel Spacing="6">
+          <TextBlock Text="OBD Scanner" FontSize="22" FontWeight="Bold" Margin="8,6,0,24" />
+          <Button Name="NavDash" Classes="nav active" Content="◉   Dashboard" />
+          <Button Name="NavCodes" Classes="nav" Content="⚠   Trouble codes" />
+          <Button Name="NavInfo" Classes="nav" Content="ⓘ   Vehicle info" />
+          <Button Name="NavTools" Classes="nav" Content="⏱   Tools" />
+          <Button Name="NavCoding" Classes="nav" Content="⚙   Car coding" />
+          <Button Name="NavConnect" Classes="nav" Content="⌁   Connection" />
+          <Button Name="NavSettings" Classes="nav" Content="☰   Settings" />
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <Grid Grid.Column="1">
+      <!-- Dashboard -->
+      <Grid Name="DashPage" RowDefinitions="Auto,2*,*" Margin="24">
+        <DockPanel Margin="0,0,0,14">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Button Name="RecBtn" Classes="ghost" Content="● Record" />
+            <Button Name="LiveBtn" Classes="primary" Content="▶  Start live data" IsEnabled="False" />
+          </StackPanel>
+          <TextBlock Text="Dashboard" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+        <UniformGrid Grid.Row="1" Columns="2">
+          <Border Classes="card" Margin="0,0,8,8"><c:Gauge Name="RpmG" Title="Engine speed" Unit="rpm" Maximum="8000" Accent="{DynamicResource Accent}" /></Border>
+          <Border Classes="card" Margin="8,0,0,8"><c:Gauge Name="SpeedG" Title="Vehicle speed" Unit="km/h" Maximum="240" Accent="#2ED47A" /></Border>
+        </UniformGrid>
+        <UniformGrid Grid.Row="2" Columns="5">
+          <Border Classes="card" Margin="0,0,8,0"><c:Gauge Name="CoolG" Title="Coolant" Unit="°C" Maximum="130" Accent="#FFB020" /></Border>
+          <Border Classes="card" Margin="4,0"><c:Gauge Name="LoadG" Title="Load" Unit="%" Accent="#B07CFF" /></Border>
+          <Border Classes="card" Margin="4,0"><c:Gauge Name="ThrG" Title="Throttle" Unit="%" Accent="#26C6DA" /></Border>
+          <Border Classes="card" Margin="4,0"><c:Gauge Name="IatG" Title="Intake air" Unit="°C" Maximum="100" Accent="#FF5C8A" /></Border>
+          <Border Classes="card" Margin="8,0,0,0"><c:Gauge Name="MafG" Title="MAF" Unit="g/s" Maximum="250" Accent="#FF6B6B" /></Border>
+        </UniformGrid>
+      </Grid>
+
+      <!-- Trouble codes -->
+      <Grid Name="CodesPage" RowDefinitions="Auto,Auto,*" Margin="24" IsVisible="False">
+        <DockPanel Margin="0,0,0,14">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="8">
+            <Button Name="ClearBtn" Classes="ghost" Content="Clear codes" IsEnabled="False" />
+            <Button Name="DtcBtn" Classes="primary" Content="Scan for faults" IsEnabled="False" />
+          </StackPanel>
+          <TextBlock Text="Trouble codes" FontSize="28" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+        <Border Grid.Row="1" Name="CodesBanner" Classes="card" Margin="0,0,0,12" Padding="18">
+          <TextBlock Name="CodesSummary" Text="Connect and press Scan." FontSize="16" />
+        </Border>
+        <ScrollViewer Grid.Row="2"><StackPanel Name="CodesList" /></ScrollViewer>
+      </Grid>
+
+      <!-- Vehicle info -->
+      <Grid Name="InfoPage" RowDefinitions="Auto,Auto,*" Margin="24" IsVisible="False">
+        <TextBlock Text="Vehicle info" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,14" />
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+          <Button Name="ReadyBtn" Classes="primary" Content="Readiness monitors" Margin="0,0,8,8" />
+          <Button Name="FreezeBtn" Classes="ghost" Content="Freeze frame" Margin="0,0,8,8" />
+          <Button Name="PendingBtn" Classes="ghost" Content="Pending codes" Margin="0,0,8,8" />
+          <Button Name="PermBtn" Classes="ghost" Content="Permanent codes" Margin="0,0,8,8" />
+          <Button Name="PidsBtn" Classes="ghost" Content="Supported PIDs" Margin="0,0,8,8" />
+        </WrapPanel>
+        <TextBox Grid.Row="2" Name="InfoBox" IsReadOnly="True" AcceptsReturn="True" Background="{DynamicResource SideBg}"
+                 FontFamily="Menlo,Consolas,monospace" FontSize="13" Text="Connect, then pick a test." />
+      </Grid>
+
+      <!-- Tools -->
+      <ScrollViewer Name="ToolsPage" Margin="24" IsVisible="False">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Tools" FontSize="28" FontWeight="SemiBold" />
+          <Border Classes="card" Padding="18">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Acceleration timer" FontWeight="SemiBold" />
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <ComboBox Name="PerfBox" Width="160" SelectedIndex="0">
+                  <ComboBoxItem>0–100 km/h</ComboBoxItem>
+                  <ComboBoxItem>0–60 mph</ComboBoxItem>
+                </ComboBox>
+                <Button Name="PerfBtn" Classes="primary" Content="Arm" />
+              </StackPanel>
+              <TextBlock Name="PerfText" Text="—" FontSize="40" FontWeight="Bold" />
+              <TextBlock Text="Approximate: speed is read from the ECU a few times per second. Only try this where it's legal and safe." Opacity="0.6" FontSize="12" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card" Padding="18">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Fuel economy (live)" FontWeight="SemiBold" />
+              <TextBlock Name="FuelText" Text="Start live data to see it." FontSize="20" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card" Padding="18">
+            <StackPanel Spacing="8">
+              <TextBlock Text="Terminal (ELM327 only)" FontWeight="SemiBold" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBox Name="CmdBox" Width="300" Watermark="e.g. ATRV or 0100" />
+                <Button Name="SendBtn" Classes="ghost" Content="Send" />
+              </StackPanel>
+              <TextBox Name="TermOut" IsReadOnly="True" AcceptsReturn="True" Height="180" FontFamily="Menlo,Consolas,monospace" FontSize="12" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Car coding -->
+      <Grid Name="CodingPage" RowDefinitions="Auto,Auto,Auto,*" Margin="24" IsVisible="False">
+        <TextBlock Text="Car coding" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,12" />
+        <Border Grid.Row="1" Classes="card" Background="#33E5484D" Padding="14" Margin="0,0,0,12">
+          <TextBlock TextWrapping="Wrap"
+            Text="Coding changes how your car's control modules behave. A wrong value can disable lights, airbags or other systems. Only change bits you have verified for your exact module and software version. Every read saves a backup first. Needs an ELM327 adapter on a CAN (UDS) car, ignition on, engine off." />
+        </Border>
+        <Border Grid.Row="2" Classes="card" Padding="14" Margin="0,0,0,12">
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <ComboBox Name="ModuleBox" Width="360" />
+              <Button Name="ReadCodBtn" Classes="primary" Content="Read coding" />
+              <Button Name="ResetCodBtn" Classes="ghost" Content="Undo changes" />
+              <Button Name="WriteCodBtn" Classes="ghost" Content="Write to car…" />
+            </StackPanel>
+            <TextBlock Name="CodStatus" Text="Pick a module and press Read coding." Opacity="0.8" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+        <ScrollViewer Grid.Row="3">
+          <StackPanel Spacing="8">
+            <TextBlock Text="Recipes (from coding.json)" FontWeight="SemiBold" />
+            <StackPanel Name="RecipePanel" Spacing="8" />
+            <TextBlock Text="Bit editor" FontWeight="SemiBold" Margin="0,10,0,0" />
+            <StackPanel Name="BitsPanel" />
+          </StackPanel>
+        </ScrollViewer>
+      </Grid>
+
+      <!-- Connection -->
+      <Grid Name="ConnectPage" RowDefinitions="Auto,Auto,*" Margin="24" IsVisible="False">
+        <TextBlock Text="Connection" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,14" />
+        <Border Grid.Row="1" Classes="card" Padding="18" Margin="0,0,0,12">
+          <StackPanel Spacing="12">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <ComboBox Name="ModeBox" Width="230" SelectedIndex="0">
+                <ComboBoxItem>Wi-Fi scanner (ELM327)</ComboBoxItem>
+                <ComboBoxItem>Bluetooth / USB (ELM327)</ComboBoxItem>
+                <ComboBoxItem>K-line cable (raw)</ComboBoxItem>
+              </ComboBox>
+              <ComboBox Name="ProtoBox" Width="210" SelectedIndex="0">
+                <ComboBoxItem>Protocol: Auto</ComboBoxItem>
+                <ComboBoxItem>ISO 9141-2</ComboBoxItem>
+                <ComboBoxItem>KWP2000 slow (5 baud)</ComboBoxItem>
+                <ComboBoxItem>KWP2000 fast</ComboBoxItem>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBox Name="HostBox" Width="300" Text="192.168.0.10" Watermark="Host or serial port" />
+              <TextBox Name="PortBox" Width="100" Text="35000" Watermark="Port / baud" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Button Name="ConnectBtn" Classes="primary" Content="Connect" />
+              <Button Name="PortsBtn" Classes="ghost" Content="List serial ports" />
+              <Button Name="VinBtn" Classes="ghost" Content="Read VIN" IsEnabled="False" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <TextBox Grid.Row="2" Name="LogBox" IsReadOnly="True" AcceptsReturn="True" Background="{DynamicResource SideBg}"
+                 FontFamily="Menlo,Consolas,monospace" FontSize="12" />
+      </Grid>
+
+      <!-- Settings -->
+      <StackPanel Name="SettingsPage" Margin="24" Spacing="14" IsVisible="False">
+        <TextBlock Text="Settings" FontSize="28" FontWeight="SemiBold" />
+        <Border Classes="card" Padding="18">
+          <StackPanel Spacing="16">
+            <StackPanel Spacing="6">
+              <TextBlock Text="Theme" FontWeight="SemiBold" />
+              <ComboBox Name="ThemeBox" Width="200">
+                <ComboBoxItem>Dark</ComboBoxItem>
+                <ComboBoxItem>Light</ComboBoxItem>
+                <ComboBoxItem>System</ComboBoxItem>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Text="Units" FontWeight="SemiBold" />
+              <ComboBox Name="UnitsBox" Width="200">
+                <ComboBoxItem>Metric (km/h, °C)</ComboBoxItem>
+                <ComboBoxItem>Imperial (mph, °F)</ComboBoxItem>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Text="Accent colour" FontWeight="SemiBold" />
+              <StackPanel Name="AccentPanel" Orientation="Horizontal" Spacing="10" />
+            </StackPanel>
+            <StackPanel Spacing="4">
+              <TextBlock Text="Coding config and backups" FontWeight="SemiBold" />
+              <TextBlock Name="FolderText" Opacity="0.7" FontSize="12" TextWrapping="Wrap" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>
