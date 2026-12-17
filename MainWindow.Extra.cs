@@ -8,6 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using ObdScanner.Coding;
 using ObdScanner.Obd;
+using Path = System.IO.Path;
 
 namespace ObdScanner;
 
