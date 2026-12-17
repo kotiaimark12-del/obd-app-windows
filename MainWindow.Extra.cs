@@ -4,7 +4,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Shapes;
 using Avalonia.Layout;
 using Avalonia.Media;
 using ObdScanner.Coding;
@@ -172,7 +171,7 @@ public partial class MainWindow
             double a = 2 * Math.PI * i / Math.Max(n, 1) - Math.PI / 2;
             pos.Add(new Point(cx + 270 * Math.Cos(a), cy + 108 * Math.Sin(a)));
         }
-        foreach (var p in pos) Topo.Children.Add(new Line { StartPoint = new Point(cx, cy), EndPoint = p, Stroke = line, StrokeThickness = 1.5 });
+        foreach (var p in pos) Topo.Children.Add(new Avalonia.Controls.Shapes.Line { StartPoint = new Point(cx, cy), EndPoint = p, Stroke = line, StrokeThickness = 1.5 });
 
         Border Node(string text, double x, double y, double w, bool hub)
         {
